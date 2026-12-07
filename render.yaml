@@ -1,0 +1,17 @@
+# Render Blueprint: one Docker web service.
+# On Render: New + > Blueprint > pick this repository.
+services:
+  - type: web
+    name: ovc-compaction-lab
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: MAX_KEYS
+        value: "1000000"
+      - key: MAX_CONCURRENT
+        value: "1"
+      - key: ENGINE_TIMEOUT_MS
+        value: "90000"

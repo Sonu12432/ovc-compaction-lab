@@ -1,0 +1,6 @@
+**/node_modules
+**/dist
+engine/build
+bench/__pycache__
+.git
+*.zip

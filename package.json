@@ -1,0 +1,16 @@
+{
+  "name": "ovc-compaction-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "C++ merge engine + React/D3 dashboard measuring how offset-value coding removes repeated comparison work. B.Tech project, DTU.",
+  "scripts": {
+    "setup": "make -C engine && npm --prefix server install && npm --prefix web install",
+    "build": "make -C engine && npm --prefix web run build",
+    "start": "node server/index.js",
+    "dev:api": "node server/index.js",
+    "dev:web": "npm --prefix web run dev",
+    "test": "make -C engine test && node server/test-engine.js",
+    "bench": "python3 bench/run_benchmarks.py"
+  },
+  "author": "Siddharth Kalra & Sonu Saini"
+}
