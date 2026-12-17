@@ -236,16 +236,16 @@ export default function TreeView() {
     <div className="page container fade-in">
       <div className="section-head" style={{ maxWidth: 900 }}>
         <span className="eyebrow">Step-through</span>
-        <h1 style={{ fontSize: 'clamp(1.9rem,4vw,2.7rem)' }}>Watch the tournament tree merge, one step at a time</h1>
+        <h1>Watch the tree merge, step by step</h1>
         <p className="lead">
           Each step writes one key to the output. The next key from the same run then plays its way up the tree. Every
           match is shown with the bytes it read, beside what a normal <code>memcmp</code> merge would have read.
         </p>
       </div>
 
-      <div className="card" style={{ marginBottom: 18 }}>
+      <div style={{ marginBottom: 24 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-          <b className="small">Choose data:</b>
+          
           <div className="segmented" role="tablist">
             {DEMOS.map((d) => (
               <button key={d.id} title={d.note} className={source.mode === 'demo' && source.demo === d.id ? 'on' : ''}
@@ -271,7 +271,7 @@ export default function TreeView() {
 
       {data && f && (
         <>
-          <div className="card" style={{ marginBottom: 18 }}>
+          <div style={{ marginBottom: 24, paddingBottom: 16, borderBottom: '1px solid var(--border)' }}>
             <div className="controls">
               <button className="btn btn-ghost btn-sm" onClick={() => { setPlaying(false); setI(0); }} title="Back to start">⏮</button>
               <button className="btn btn-ghost btn-sm" onClick={() => setI((x) => Math.max(0, x - 1))} disabled={i === 0} title="Previous step (←)">◀ Prev</button>
@@ -307,7 +307,7 @@ export default function TreeView() {
                 <p className="tiny muted show-sm" style={{ margin: '6px 0 0' }}>Swipe sideways to see the whole tree.</p>
               </div>
 
-              <div className="card" style={{ marginTop: 18 }}>
+              <div style={{ marginTop: 40 }}>
                 <div className="chart-title">Input runs</div>
                 <div className="chart-sub">Run 0 is the oldest. Crossed-out keys have left the merge; the highlighted key is each run's current head.</div>
                 <div className="runs-grid">
@@ -328,7 +328,7 @@ export default function TreeView() {
             </div>
 
             <div>
-              <div className="card" style={{ marginBottom: 18 }}>
+              <div style={{ marginBottom: 36 }}>
                 <div className="chart-title">Work so far</div>
                 <div className="counter-pair">
                   <div className="counter normal">
@@ -346,7 +346,7 @@ export default function TreeView() {
                 </p>
               </div>
 
-              <div className="card" style={{ marginBottom: 18 }}>
+              <div style={{ marginBottom: 36 }}>
                 <div className="chart-title">This step</div>
                 {i === 0 ? (
                   <p className="small muted">The first key of every run plays a knockout tournament. Their codes are relative to an empty key, so most matches are settled by the first byte.</p>
@@ -360,7 +360,7 @@ export default function TreeView() {
                 {f.comparisons.map((c, k) => <CmpExplain key={k} c={c} />)}
               </div>
 
-              <div className="card">
+              <div>
                 <div className="chart-title">Output so far</div>
                 <div className="chart-sub">Written prefix-compressed: the green part is the shared length, stored as a number, so it comes free from the codes.</div>
                 <div className="out-list">

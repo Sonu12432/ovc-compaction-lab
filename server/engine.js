@@ -7,7 +7,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ENGINE_PATH =
-  process.env.ENGINE_PATH || path.resolve(__dirname, '..', 'engine', 'build', 'ovc_engine');
+  process.env.ENGINE_PATH ||
+  path.resolve(__dirname, '..', 'engine', 'build', process.platform === 'win32' ? 'ovc_engine.exe' : 'ovc_engine');
 const MAX_KEYS = Number(process.env.MAX_KEYS || 1000000);
 const TIMEOUT_MS = Number(process.env.ENGINE_TIMEOUT_MS || 90000);
 const MAX_OUTPUT_BYTES = 25 * 1024 * 1024;

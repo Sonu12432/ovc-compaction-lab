@@ -3,11 +3,11 @@ import { PROJECT, TEAM } from '../config/team.js';
 
 export const NAV = [
   { path: '/', label: 'Home' },
-  { path: '/how', label: 'How OVC Works' },
+  { path: '/how', label: 'How it works' },
   { path: '/lab', label: 'Lab' },
   { path: '/tree', label: 'Step-Through' },
   { path: '/experiments', label: 'Experiments' },
-  { path: '/about', label: 'About Us' },
+  { path: '/about', label: 'About' },
 ];
 
 export function Logo({ size = 32 }) {
@@ -77,49 +77,16 @@ export function Navbar({ route, theme, toggleTheme }) {
 export function Footer() {
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="footer-grid">
-          <div>
-            <div className="brand" style={{ marginBottom: 10 }}>
-              <Logo size={28} /> {PROJECT.title}
-            </div>
-            <p className="muted small" style={{ maxWidth: 420 }}>
-              A C++ merge and compaction engine with a web dashboard that measures how much comparison work offset-value
-              coding removes when merging sorted data. {PROJECT.type}, {PROJECT.programme}, {PROJECT.university}.
-            </p>
-            <p className="small" style={{ margin: 0 }}>
-              Supervised by <b>{PROJECT.supervisor}</b>
-            </p>
-          </div>
-          <div>
-            <h4>Made by</h4>
-            {TEAM.map((p) => (
-              <div key={p.name} style={{ marginBottom: 10 }}>
-                <b>{p.name}</b> <span className="muted small">· {p.role}</span>
-                <div className="small">
-                  <a href={`mailto:${p.email}`}>{p.email}</a>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div>
-            <h4>Explore</h4>
-            {NAV.map((n) => (
-              <div key={n.path}>
-                <a href={`#${n.path}`}>{n.label}</a>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="fine">
-          <span>
-            Based on: {PROJECT.paper.authors}. <i>{PROJECT.paper.title}</i>. {PROJECT.paper.venue}.{' '}
-            <a href={PROJECT.paper.doi} target="_blank" rel="noreferrer">
-              DOI
-            </a>
-          </span>
-          <span>© {new Date().getFullYear()} Siddharth Kalra & Sonu Saini</span>
-        </div>
+      <div className="container footer-row">
+        <span>
+          {PROJECT.title} · {TEAM.map((p, i) => (
+            <span key={p.email}>{i > 0 && ' & '}<a href={`mailto:${p.email}`}>{p.name}</a></span>
+          ))} · Supervised by {PROJECT.supervisor} · DTU
+        </span>
+        <span>
+          Based on Graefe et al., ACM TODS 2026 ·{' '}
+          <a href={PROJECT.paper.doi} target="_blank" rel="noreferrer">paper</a> · <a href="#/about">contact</a>
+        </span>
       </div>
     </footer>
   );

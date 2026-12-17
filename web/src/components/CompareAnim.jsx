@@ -73,8 +73,7 @@ export default function CompareAnim({ base, a, b, speed = 90, compact = false, a
       <div className="vs" style={{ marginTop: 14 }}>
         <div className="side normal">
           <div className="side-title">
-            <span className="pill normal">Without OVC</span>
-            <h3 style={{ fontSize: '1rem' }}>Normal merge (memcmp)</h3>
+            <h3>Without OVC · memcmp</h3>
           </div>
           <div className="byte-row"><span className="row-label">Key A</span><Strip text={a} cls={normalCls} /></div>
           <div className="byte-row"><span className="row-label">Key B</span><Strip text={b} cls={normalCls} /></div>
@@ -85,8 +84,7 @@ export default function CompareAnim({ base, a, b, speed = 90, compact = false, a
         </div>
         <div className="side ovc">
           <div className="side-title">
-            <span className="pill ovc">With OVC</span>
-            <h3 style={{ fontSize: '1rem' }}>Offset-value codes</h3>
+            <h3>With OVC · codes</h3>
           </div>
           <div className="byte-row"><span className="row-label">Key A</span><Strip text={a} cls={ovcCls(a, r.ca)} /></div>
           <div className="byte-row"><span className="row-label">Key B</span><Strip text={b} cls={ovcCls(b, r.cb)} /></div>
@@ -122,11 +120,11 @@ export default function CompareAnim({ base, a, b, speed = 90, compact = false, a
             'Comparing…'
           )}
         </span>
-        <span className="legend" style={{ margin: 0, marginLeft: 'auto' }}>
+        {!compact && <span className="legend" style={{ margin: 0, marginLeft: 'auto' }}>
           <span><i className="dot" style={{ background: 'var(--shared)' }} /> known from code, not read</span>
           <span><i className="dot normal" /> read by memcmp</span>
           <span><i className="dot ovc" /> read by OVC</span>
-        </span>
+        </span>}
       </div>
     </div>
   );

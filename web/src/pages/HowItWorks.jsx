@@ -153,15 +153,15 @@ export default function HowItWorks() {
       <section className="section">
         <div className="section-head">
           <span className="eyebrow">How OVC works</span>
-          <h1 style={{ fontSize: 'clamp(1.9rem,4vw,2.7rem)' }}>Offset-value coding, step by step</h1>
+          <h1>Offset-value coding, step by step</h1>
           <p className="lead">
             You don't need a database background for this page. If you have ever looked up a word in a dictionary, you
             already know the idea.
           </p>
         </div>
         <div className="grid g2">
-          <div className="card">
-            <h3>📖 A dictionary analogy</h3>
+          <div>
+            <h3>A dictionary analogy</h3>
             <p className="muted">
               Reading down a dictionary page you see <i>interval, interview, intestine</i>. You never re-read “inte” for
               every word. You only notice where each word starts to differ from the one above it. Offset-value coding
@@ -169,8 +169,8 @@ export default function HowItWorks() {
               <b>which</b> character it has there.
             </p>
           </div>
-          <div className="card">
-            <h3>⚖️ Why merging needs it</h3>
+          <div>
+            <h3>Why merging needs it</h3>
             <p className="muted">
               Merging <i>k</i> sorted runs means repeatedly picking the smallest waiting key. A normal engine compares keys
               with <code>memcmp</code>, which starts at byte 0 every time. Long keys with shared prefixes (URLs, log keys)
@@ -191,10 +191,11 @@ export default function HowItWorks() {
             </span>
           </p>
         </div>
-        <div className="grid g2" style={{ alignItems: 'start' }}>
-          <Calculator />
+        <Calculator />
+        <details className="more" style={{ marginTop: 20 }}>
+          <summary>Same rule for rows of columns (the paper's Fig. 2 example)</summary>
           <ColumnExample />
-        </div>
+        </details>
       </section>
 
       <section className="section">
@@ -248,8 +249,8 @@ export default function HowItWorks() {
           <h2>The tournament tree carries the codes</h2>
         </div>
         <div className="grid g2">
-          <div className="card">
-            <h3>🌳 Tree of losers</h3>
+          <div>
+            <h3>Tree of losers</h3>
             <p className="muted">
               The <i>k</i> runs are the leaves. Each inner node remembers the <b>loser</b> of the match played there, and the
               overall winner is the next output key. When the winner leaves, the next key from its run plays its way back
@@ -263,8 +264,8 @@ export default function HowItWorks() {
             </p>
             <a href="#/tree" className="btn btn-ghost btn-sm">Watch it in the step-through →</a>
           </div>
-          <div className="card">
-            <h3>🧹 Compaction rules</h3>
+          <div>
+            <h3>Compaction rules</h3>
             <ul className="clean">
               <li><b>Newest version wins.</b> When the same key arrives from several runs, the run with the newer sequence number wins and the older versions are dropped.</li>
               <li><b>Duplicates from the code.</b> An older version arrives with code 0, meaning “equal to the previous key”, so it is dropped without any byte comparison.</li>
@@ -298,10 +299,10 @@ export default function HowItWorks() {
           <span className="eyebrow">Honest limits</span>
           <h2>Where OVC does not help much</h2>
         </div>
-        <div className="grid g3">
-          <div className="callout warn"><strong>Short random keys.</strong> If neighbouring keys share almost nothing, there is little repeated work to remove. The paper shows small gains for plain integers too.</div>
-          <div className="callout warn"><strong>Input must be sorted.</strong> OVC is for merging, compaction and log processing, not for random lookups.</div>
-          <div className="callout warn"><strong>Not a drop-in for RocksDB.</strong> Its internal merge does not carry codes between steps; integrating it is future work.</div>
+        <div className="points">
+          <div><h3>Short random keys</h3><p>If neighbouring keys share almost nothing, there is little repeated work to remove. The paper shows small gains for plain integers too.</p></div>
+          <div><h3>Input must be sorted</h3><p>OVC is for merging, compaction and log processing, not for random lookups.</p></div>
+          <div><h3>Not a drop-in for RocksDB</h3><p>Its internal merge does not carry codes between steps; integrating it is future work.</p></div>
         </div>
       </section>
     </div>

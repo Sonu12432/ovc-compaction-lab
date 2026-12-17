@@ -16,15 +16,12 @@ function Person({ p, alt }) {
         <div>
           <h3 style={{ marginBottom: 2 }}>{p.name}</h3>
           <div className="muted small">{p.roll} · {PROJECT.programme}</div>
-          <div style={{ marginTop: 8 }}><span className={`pill ${alt ? 'normal' : 'ovc'}`}>{p.role}</span></div>
+          <div className="small" style={{ marginTop: 2 }}>{p.role}</div>
         </div>
       </div>
       <ul className="clean" style={{ marginTop: 14 }}>
         {p.work.map((w) => <li key={w}>{w}</li>)}
       </ul>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
-        {p.skills.map((s) => <span className="pill" key={s}>{s}</span>)}
-      </div>
       <div className="links">
         <a href={`mailto:${p.email}`}>{Icon.mail} {p.email}</a>
         {SHOW_PHONE && p.phone && <a href={`tel:${p.phone.replace(/\s/g, '')}`}>{Icon.phone} {p.phone}</a>}
@@ -41,7 +38,7 @@ export default function About() {
     <div className="page container fade-in">
       <div className="section-head" style={{ maxWidth: 860 }}>
         <span className="eyebrow">About us</span>
-        <h1 style={{ fontSize: 'clamp(1.9rem,4vw,2.7rem)' }}>The people behind the lab</h1>
+        <h1>The people behind the lab</h1>
         <p className="lead">
           {PROJECT.title} is a B.Tech project by two students of Mathematics and Computing at {PROJECT.university},
           carried out under the supervision of <b>{PROJECT.supervisor}</b>.
@@ -54,17 +51,17 @@ export default function About() {
 
       <section className="section">
         <div className="grid g3">
-          <div className="card">
+          <div>
             <span className="eyebrow">Supervisor</span>
             <h3>{PROJECT.supervisor}</h3>
             <p className="muted small" style={{ margin: 0 }}>Project guide</p>
           </div>
-          <div className="card">
+          <div>
             <span className="eyebrow">Institution</span>
             <h3>Delhi Technological University</h3>
             <p className="muted small" style={{ margin: 0 }}>{PROJECT.programme} · Batch 2023–2027</p>
           </div>
-          <div className="card">
+          <div>
             <span className="eyebrow">Contact</span>
             <h3>Questions or feedback?</h3>
             <p className="muted small" style={{ margin: 0 }}>
@@ -79,7 +76,7 @@ export default function About() {
       <section className="section">
         <div className="section-head"><span className="eyebrow">The project</span><h2>What we built and why</h2></div>
         <div className="grid g2" style={{ alignItems: 'start' }}>
-          <div className="card">
+          <div>
             <p className="muted">
               The paper <i>{PROJECT.paper.title}</i> claims offset-value coding removes repeated comparison work in sorting
               and merging, but its compaction experiment uses simulated data. We rebuilt that experiment on real byte-string
@@ -99,7 +96,7 @@ export default function About() {
               </table>
             </div>
           </div>
-          <div className="card">
+          <div>
             <h3>Reference</h3>
             <p className="muted small">
               {PROJECT.paper.authors}. 2026. <i>{PROJECT.paper.title}</i>. {PROJECT.paper.venue}.{' '}
