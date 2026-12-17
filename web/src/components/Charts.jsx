@@ -1,6 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 
+// Animate when d3-transition is available; otherwise apply the final values directly.
+// (Some production bundles drop d3-transition's prototype patch, which would crash the page.)
+function animate(sel, ms, ease) {
+  if (sel && typeof sel.transition === 'function') {
+    try {
+      let t = sel.transition().duration(ms);
+      if (ease) t = t.ease(ease);
+      return t;
+    } catch (e) { /* fall through */ }
+  }
+  return sel;
+}
+
 // Colors come from CSS variables, so charts follow the light / dark theme automatically.
 export const COLORS = {
   normal: 'var(--normal)',
@@ -93,7 +106,7 @@ export function PairBars({ rows, series = ['normal', 'ovc'], names = {}, barH = 
       series.forEach((s, j) => {
         const v = row.values[s] ?? 0;
         const y = j * (barH + 4);
-        g.append('rect')
+        const bar = g.append('rect')
           .attr('x', labelW)
           .attr('y', y)
           .attr('height', barH)
@@ -101,10 +114,8 @@ export function PairBars({ rows, series = ['normal', 'ovc'], names = {}, barH = 
           .style('fill', COLORS[s])
           .attr('width', 0)
           .on('mousemove', (e) => showTip(e, `<b>${names[s] || s}</b><br/>${row.label}: ${row.format(v)}`))
-          .on('mouseleave', hideTip)
-          .transition()
-          .duration(700)
-          .ease(d3.easeCubicOut)
+          .on('mouseleave', hideTip);
+        animate(bar, 700, d3.easeCubicOut)
           .attr('width', Math.max(v > 0 ? 3 : 0, x(v)));
         g.append('text')
           .attr('class', 'value-label')
@@ -156,7 +167,7 @@ export function GroupedBars({ data, series, names = {}, yLabel, format = d3.form
       svg.append('text').attr('x', -(height / 2)).attr('y', 14).attr('transform', 'rotate(-90)')
         .attr('text-anchor', 'middle').text(yLabel);
     const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d) => `translate(${x0(d.group)},0)`);
-    g.selectAll('rect')
+    const bars = g.selectAll('rect')
       .data((d) => series.map((s) => ({ s, v: d.values[s], group: d.group })))
       .join('rect')
       .attr('x', (d) => x1(d.s))
@@ -166,9 +177,8 @@ export function GroupedBars({ data, series, names = {}, yLabel, format = d3.form
       .attr('y', height - m.bottom)
       .attr('height', 0)
       .on('mousemove', (e, d) => showTip(e, `<b>${d.group}</b><br/>${names[d.s] || d.s}: ${format(d.v)}`))
-      .on('mouseleave', hideTip)
-      .transition()
-      .duration(700)
+      .on('mouseleave', hideTip);
+    animate(bars, 700)
       .attr('y', (d) => y(Math.max(d.v, min)))
       .attr('height', (d) => Math.max(0, height - m.bottom - y(Math.max(d.v, min))));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -226,7 +236,8 @@ export function LineChart({ series, xLabel, yLabel, height = 300, xLog = false, 
     series.forEach((s) => {
       const path = svg.append('path').datum(s.points).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2.5).attr('d', line);
       const len = path.node().getTotalLength();
-      path.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len).transition().duration(900).attr('stroke-dashoffset', 0);
+      path.attr('stroke-dasharray', `${len} ${len}`).attr('stroke-dashoffset', len);
+      animate(path, 900).attr('stroke-dashoffset', 0);
       svg.append('g').selectAll('circle').data(s.points).join('circle')
         .attr('cx', (p) => x(p.x)).attr('cy', (p) => y(p.y)).attr('r', 4.5)
         .style('fill', 'var(--surface)').style('stroke', s.color).attr('stroke-width', 2.2)
